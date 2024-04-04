@@ -15,6 +15,10 @@ The shared memory is implemented as a structure ```sharedMemory``` that contains
 - ```in``` indicates the index of the table that the next produced item will be placed into. ```out``` indicates the index of the table that the next consumed item will be taken from. These variables are used to treat the ```table``` array as a circular array.<br>
 - ```sem_t available``` is the semaphore that controls when processes/threads can enter their critical sections.<br>
 - ```sem_t elementsOpen``` is the semaphore that keeps track of how many spaces within the table are empty. When it becomes 0, it means the table is full. Therefore, it is responsible for making the producer wait when the table is full.
-- ```sem_t elementsUsed``` is the semaphore that keeps track of how many spaces within the table are being used. When it becomes 0, it means the table is empty. Therefore, it is responsible for making the consumer wait when the table is empty.  
+- ```sem_t elementsUsed``` is the semaphore that keeps track of how many spaces within the table are being used. When it becomes 0, it means the table is empty. Therefore, it is responsible for making the consumer wait when the table is empty. 
+
+## producer.cpp
+
+## consumer.cpp 
 
 # Project Accomplishments
