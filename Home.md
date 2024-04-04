@@ -21,8 +21,8 @@ This semaphore is used to indicate when a process or thread is in its critical s
 ```C++
 sem_t full,empty;
 ```
-These semaphores are used to indicate when the shared memory table is full or empty, respectively. 
-When full > 0, there are spaces in the table that are empty. When full == 0, the table is full and any producer threads must wait for the items in the table to be consumed before proceeding. 
+These semaphores are used to indicate when the shared memory table is full or empty, respectively.<br>
+When full > 0, there are spaces in the table that are empty. When full == 0, the table is full and any producer threads must wait for the items in the table to be consumed before proceeding.<br>
 When empty > 0, there are spaces in the table being used. When empty == 0, the table is empty and any consumer threads must wait for items to be produced and added to the table before proceeding. 
 
 ## producer.cpp
