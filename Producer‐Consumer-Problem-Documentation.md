@@ -48,3 +48,7 @@ The ```void consumer(sharedMemory* ptr)``` function actually consumes the items 
 There is also a ```sleep(1)``` within the loop to demonstrate the process of the producer-consumer problem at a more observable pace.  
 
 # Project Accomplishments
+
+I chose to implement the project using C++ rather than C due to my greater familiarity with the former. 
+
+Prior to completing this project, I had a good understanding of the theory behind the producer-consumer problem, semaphores, shared memory, and threads, but lacked the knowledge of how to implement these ideas. Completing this assignment strengthened my knowledge of these concepts and made me familiar with the tools I could use to implement them. I now know how to utilize various C++ and C headers to create shared memory between processes, create and utilize semaphores, and create threads. 
