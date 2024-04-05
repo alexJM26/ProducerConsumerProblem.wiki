@@ -19,6 +19,8 @@ The shared memory is implemented as a structure ```sharedMemory``` that contains
 
 ## producer.cpp
 
+This file has two main sections. The ```void producer(sharedMemory* ptr)``` function contains the main the main functions of the producer process, while ```int main()``` opens the shared memory for use and initializes the semaphores. 
+
 ## consumer.cpp 
 
 # Project Accomplishments
