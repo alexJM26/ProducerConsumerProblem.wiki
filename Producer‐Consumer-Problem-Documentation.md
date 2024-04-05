@@ -25,7 +25,7 @@ The shared memory is implemented as a structure ```sharedMemory``` that contains
 
 This file has two main sections. 
 
-```int main()``` opens the shared memory for use, initializes the semaphores, and sets a random seed for the randomly produced items. After this, it creates two producer threads (```t1``` and ```t2```) to run at once before joining them and ending the program. 
+```int main()``` opens the shared memory for use, initializes the semaphores, initializes in and out, and sets a random seed for the randomly produced items. After this, it creates two producer threads (```t1``` and ```t2```) to run at once before joining them and ending the program. 
 
 The ```void producer(sharedMemory* ptr)``` function actually produces the items and therefore contains the critical section of the process. Each loop involves the following:
 1. Wait if the table is full (by checking the ```elementsOpen``` semaphore), and then wait again if another process or thread is in its critical section (by checking the ```available``` semaphore).
