@@ -1,30 +1,46 @@
-# Producer-Consumer Problem Wiki
+# Project Goal
+
+
+
+# Project Overview
+
+The project consists of three files.
 
 ## sharedMemory.hpp
+This file defines the shared memory used by both the producer and consumer processes and some global variables. Additionally, all headers used in this project can be found at the top of this file.
 
-```C++
-struct sharedMemory { ... }
-```
-Shared memory object containing a table for items and the semaphores shared between the producer and consumer processes.
+The global variables contain ```table_size``` (defines the number of spaces in the shared memory table) and ```size``` (limits the number of items produced/consumed by the producer and consumer processes).
 
-```C++
-char table[table_size]; // table to hold items
-int in = 0, out = 0;
-```
-The table to hold items. in and out are used to implement table as a circular array of characters. out indicates the index of the item to be consumed next, and in indicates the index where the next item to be produced will be placed. 
-
-```C++
-sem_t available;
-```
-This semaphore is used to indicate when a process or thread is in its critical section. When available == 0, a process or thread is in its critical section and no other process or thread is able to enter its critical section. When available == 1, no process or thread is in its critical section and the next process or thread can enter its critical section. 
-
-```C++
-sem_t full,empty;
-```
-These semaphores are used to indicate when the shared memory table is full or empty, respectively.<br>
-When full > 0, there are spaces in the table that are empty. When full == 0, the table is full and any producer threads must wait for the items in the table to be consumed before proceeding.<br>
-When empty > 0, there are spaces in the table being used. When empty == 0, the table is empty and any consumer threads must wait for items to be produced and added to the table before proceeding. 
+The shared memory is implemented as a structure ```sharedMemory``` that contains a circular array and three semaphores.<br>
+- ```in``` indicates the index of the table that the next produced item will be placed into. ```out``` indicates the index of the table that the next consumed item will be taken from. These variables are used to treat the ```table``` array as a circular array.<br>
+- ```sem_t available``` is the semaphore that controls when processes/threads can enter their critical sections.<br>
+- ```sem_t elementsOpen``` is the semaphore that keeps track of how many spaces within the table are empty. When it becomes 0, it means the table is full. Therefore, it is responsible for making the producer wait when the table is full.
+- ```sem_t elementsUsed``` is the semaphore that keeps track of how many spaces within the table are being used. When it becomes 0, it means the table is empty. Therefore, it is responsible for making the consumer wait when the table is empty. 
 
 ## producer.cpp
 
-## consumer.cpp
+This file has two main sections. 
+
+```int main()``` opens the shared memory for use, initializes the semaphores, and sets a random seed for the randomly produced items. After this, it creates two producer threads (```t1``` and ```t2````) to run at once before joining them and ending the program. 
+
+The ```void producer(sharedMemory* ptr)``` function actually produces the items and therefore contains the critical section of the process. Each loop involves the following:
+1. Wait if the table is full (by checking the ```elementsOpen``` semaphore), and then wait again if another process or thread is in its critical section (by checking the ```available``` semaphore).
+2. Randomly produce an item, add it into the element with index ```in```, and then increment ```in``` appropriately. 
+3. Signal (increment) the ```elementsUsed``` semaphore and the ```available``` semaphore.
+
+There is also a ```sleep(1)``` within the loop to demonstrate the process of the producer-consumer problem at a more observable pace.  
+
+## consumer.cpp 
+
+This file has two main sections. 
+
+```int main()``` opens the shared memory for use and creates two consumer threads (```t1``` and ```t2````) to run at once before joining them and ending the program. At the very end, the consumer process unlinks from the shared memory object. 
+
+The ```void consumer(sharedMemory* ptr)``` function actually consumes the items and therefore contains the critical section of the process. Each loop involves the following:
+1. Wait if the table is empty (by checking the ```elementsUsed``` semaphore), and then wait again if another process or thread is in its critical section (by checking the ```available``` semaphore).
+2. Consume the item at index ```out``` and then increment ```out``` appropriately. 
+3. Signal (increment) the ```elementsOpen``` semaphore and the ```available``` semaphore.
+
+There is also a ```sleep(1)``` within the loop to demonstrate the process of the producer-consumer problem at a more observable pace.  
+
+# Project Accomplishments
