@@ -47,7 +47,7 @@ The ```void consumer(sharedMemory* ptr)``` function actually consumes the items 
 
 There is also a ```sleep(1)``` within the loop to demonstrate the solution to the producer-consumer problem at a more observable pace.  
 
-# Full Example of Execution
+# Full Execution Example
 
 The following is an example of the expected output from running the producer and consumer processes simultaneously. 
 ```bash
