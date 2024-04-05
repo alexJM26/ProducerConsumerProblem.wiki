@@ -19,7 +19,15 @@ The shared memory is implemented as a structure ```sharedMemory``` that contains
 
 ## producer.cpp
 
-This file has two main sections. The ```void producer(sharedMemory* ptr)``` function contains the main the main functions of the producer process, while ```int main()``` opens the shared memory for use and initializes the semaphores. 
+This file has two main sections. 
+
+```int main()``` opens the shared memory for use, initializes the semaphores, and sets a random seed for the randomly produced items. After this, it creates two producer threads (```producert1``` and ```producert2````) to run at once before joining them and ending the program. 
+
+The ```void producer(sharedMemory* ptr)``` function actually produces the items and therefore contains the critical section of the process. Each loop involves the following:
+1. Wait if the table is full (by checking the ```elementsOpen``` semaphore), and then wait again if another process or thread is in its critical section (by checking the ```available``` semaphore).
+2. Randomly produce an item, add it into the element with index ```in```, and then increment ```in```. 
+3. Signal (increment) the ```elementsUsed``` semaphore and the ```available``` semaphore.
+There is also a ```sleep(1)``` within the loop to demonstrate the process of the producer-consumer problem at a more observable pace.  
 
 ## consumer.cpp 
 
